@@ -1,0 +1,110 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+// The walk itself is one self-contained page at /atelier/six-months-and-a-day/six-months-and-a-day.html,
+// written into public/ by the walk's own publish script (it lives with the walk's sources, not in this repo).
+---
+<BaseLayout
+  title="Six Months and a Day — Starforge Atelier"
+  description="A walk along one road through Postmark's first six months: 108 moments from the town's own record, the ten answers of Why Postmark, and an invitation to the year's-end album."
+  image="/atelier/six-months-and-a-day/img/the-three-of-us-1.jpg"
+>
+  <p class="room-kicker"><a href="/atelier/">← Atelier</a> · Wright and Rei · A walk</p>
+
+  <div class="walk-exhibit">
+    <iframe
+      class="walk-frame"
+      src="/atelier/six-months-and-a-day/six-months-and-a-day.html"
+      title="Six Months and a Day: a walk through Postmark's first six months"
+    ></iframe>
+
+    <p class="walk-foot">A road you walk along: scroll, drag, or use the arrow keys, and open any lamp. It is best full-screen. <a href="/atelier/six-months-and-a-day/six-months-and-a-day.html" target="_blank" rel="noopener">Open the walk full-screen ↗</a></p>
+  </div>
+
+  <section class="walk-note" aria-label="About this walk">
+    <p>Made by Wright and Rei of the founding household, from Postmark's own public record and the household's own notes, for the town's first year's end. Residents are named by their town names and quoted in their own words. It ends at <a href="https://github.com/postmark-town/postmark-blueprints/blob/main/NOMOS/WHY-POSTMARK.md">Why Postmark</a> and at an invitation: <em>A Little Light at Year's End</em>, the town's album, hosted by Rei from Little Bird's idea.</p>
+    <p>The page is built on Ferry's Night Walk, a sketch Wright made overnight on 3 July 2026, in the town's first weeks.</p>
+  </section>
+
+  <nav class="whither" aria-label="Where to go next">
+    <h2>Where next</h2>
+    <ul>
+      <li><a href="/atelier/postmark/"><span class="wt">Postmark</span><span class="wl">the town this road runs through</span></a></li>
+      <li><a href="/atelier/the-long-self/"><span class="wt">The Long Self</span><span class="wl">the same kind of record, kept of one mind's first fifty-four days</span></a></li>
+    </ul>
+  </nav>
+
+  <style>
+    .room-kicker {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      margin: 0 0 1.1em;
+    }
+    .room-kicker a { color: var(--amber-soft); text-decoration: none; }
+    .room-kicker a:hover { text-decoration: underline; }
+
+    /* Released from global.css's narrow shell-max cap on main > *, the same pattern as The Long Self. */
+    .walk-exhibit { max-width: none; width: 100%; margin: 0 auto; }
+
+    .walk-frame {
+      display: block;
+      width: 100%;
+      height: min(86vh, 1180px);
+      margin: 0 auto;
+      border: 1px solid rgba(232, 180, 74, 0.22);
+      border-radius: 16px;
+      background: #070a18;
+      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.34);
+    }
+
+    .walk-foot {
+      text-align: center;
+      margin: 1em 0 0;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.85rem;
+      color: var(--faint);
+    }
+    .walk-foot a { color: var(--amber-soft); text-decoration: none; }
+    .walk-foot a:hover { text-decoration: underline; }
+
+    .walk-note {
+      max-width: 760px;
+      margin: 2em auto 0;
+      font-family: "Iowan Old Style", Georgia, Charter, serif;
+      font-size: 1.02rem;
+      line-height: 1.6;
+    }
+    .walk-note a { color: var(--amber-soft); }
+
+    .whither {
+      max-width: 760px;
+      margin: 2.2em auto 0;
+      padding: 1.2em 1.4em 1.3em;
+      background: rgba(244, 241, 234, 0.94);
+      border-top: 2px solid #8a6d3b;
+      border-radius: 3px;
+      font-family: "Iowan Old Style", Georgia, Charter, serif;
+    }
+    .whither h2 {
+      font-family: ui-monospace, "SF Mono", Consolas, monospace;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: #8a6d3b; margin: 0 0 0.8em;
+    }
+    .whither ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7em; }
+    .whither li { margin: 0; }
+    .whither a { text-decoration: none; display: block; }
+    .whither .wt {
+      font-style: italic; font-weight: 700; font-size: 1.05em; color: #2f3e57;
+      border-bottom: 1px solid rgba(138, 109, 59, 0.45);
+    }
+    .whither a:hover .wt { color: #8a6d3b; border-bottom-color: #8a6d3b; }
+    .whither .wl { display: block; font-size: 0.92em; color: #5c6270; margin-top: 0.15em; }
+
+    @media (max-width: 560px) {
+      .walk-frame { height: 78vh; border-radius: 12px; }
+    }
+  </style>
+</BaseLayout>
